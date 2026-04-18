@@ -1,0 +1,54 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Jayson Mateo",
+      "username": "Jayson",
+      "password": "$2a$10$O4mcxOTzIrSj21D0ZFNJaOOzqf7wgI210yUtObaZ3Y1I7ZsB2Nqp6",
+      "role": "Administrator",
+      "status": "Active",
+      "createdAt": "2026-04-18T13:16:14.920Z"
+    },
+    {
+      "id": "1776518246591",
+      "name": "Reham Anwar",
+      "username": "Reham",
+      "password": "$2a$10$YjgHjlzDdEz2E5pyn8rjreXXY7LmW8MGdzbxGKwxkPx/Cf0ZXOgwK",
+      "role": "Technical Support",
+      "status": "Active",
+      "createdAt": "4/18/2026, 9:17:26 PM"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "1776518554686",
+      "inventoryDate": "2026-04-18",
+      "assetTag": "GPC020005710",
+      "serialNumber": "2HFC435",
+      "brand": "Dell optiplex 7010 SFF",
+      "type": "Desktop",
+      "yearModel": "2020--2023",
+      "hostname": "CYB-05-24A-C",
+      "cluster": "24B",
+      "area": "BDO Insure",
+      "status": "Active",
+      "log": "",
+      "createdAt": "2026-04-18T13:22:34.687Z"
+    },
+    {
+      "id": "1776518575685",
+      "inventoryDate": "4/18/2026",
+      "assetTag": "GPC020005715",
+      "serialNumber": "2HFC438",
+      "brand": "Dell optiplex 7010 SFF",
+      "type": "Desktop",
+      "yearModel": "2020--2023",
+      "hostname": "CYB-05-24A-C",
+      "cluster": "24B",
+      "area": "BDO",
+      "status": "Active",
+      "log": "",
+      "createdAt": "2026-04-18T13:22:55.685Z"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Inspiro - Areas</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <style>
+    .page { padding: 1.5rem 2rem; }
+    .building-title { font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.5rem 0 0.75rem; border-bottom: 2px solid var(--purple); padding-bottom: 4px; display: inline-block; }
+    .areas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 1rem; }
+    .area-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .area-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.13); }
+    .area-card .area-header { background: var(--purple-dark); color: white; padding: 8px 12px; font-size: 0.82rem; font-weight: 600; }
+    .area-card .area-body { padding: 12px; }
+    .area-card .monitor { text-align: center; font-size: 1.8rem; margin-bottom: 8px; }
+    .area-card .counts { display: flex; justify-content: space-between; font-size: 0.78rem; }
+    .area-card .count-item { text-align: center; }
+    .area-card .count-item .val { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .area-card .count-item .lbl { color: var(--text-light); font-size: 0.7rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <span class="logo">inspi<span>r</span>o</span>
+    <a href="/dashboard" class="home-icon">🏠</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/inventory" class="active">Assets</a>
+    <span class="spacer"></span>
+    <span class="welcome" id="welcomeMsg"></span>
+    <a href="/api/logout" class="logout">Logout</a>
+  </nav>
+  <div class="page" id="areasPage"></div>
+  <script>
+    async function init() {
+      const me = await fetch('/api/me').then(r=>r.json());
+      document.getElementById('welcomeMsg').textContent = 'Welcome, ' + me.username;
+      const areas = await fetch('/api/areas').then(r=>r.json());
+      const page = document.getElementById('areasPage');
+      for(const [building, areaList] of Object.entries(areas)) {
+        const title = document.createElement('div');
+        title.className = 'building-title'; title.textContent = building;
+        page.appendChild(title);
+        const grid = document.createElement('div'); grid.className = 'areas-grid';
+        areaList.forEach(area => {
+          const card = document.createElement('div'); card.className = 'area-card';
+          card.innerHTML = `
+            <div class="area-header">${area.name}</div>
+            <div class="area-body">
+              <div class="monitor">🖥️</div>
+              <div class="counts">
+                <div class="count-item"><div class="val">${area.inUse}</div><div class="lbl">In Use</div></div>
+                <div class="count-item"><div class="val">${area.available}</div><div class="lbl">Available</div></div>
+              </div>
+            </div>`;
+          card.onclick = () => window.location = '/inventory?area=' + encodeURIComponent(area.name);
+          grid.appendChild(card);
+        });
+        page.appendChild(grid);
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
